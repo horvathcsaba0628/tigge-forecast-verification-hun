@@ -68,25 +68,15 @@ merged_norm["datum"] = pd.to_datetime(merged_norm["datum"])
 """ monthly = merged_norm.groupby(merged_norm["datum"].dt.month)["delta"].agg(["mean", "median", "std", "count"]).round(3)
 monthly.index.name = "honap" """
 
-
-
 data = [merged_norm.loc[merged_norm["datum"].dt.month == m, "delta"].dropna() for m in range(1, 13)]
-
-""" fig, ax = plt.subplots(figsize=(12, 5))
-ax.boxplot(data, showmeans=True)
-ax.set_xticklabels(month_names)
-ax.set_xlabel("month")
-ax.set_ylabel("daily delta")
-ax.set_title(f"Monthly Distribution of Daily Delta, {merged_norm['datum'].dt.year.min()}–{merged_norm['datum'].dt.year.max()} (összes város)")
-ax.grid(axis="y", alpha=0.3)
-plt.tight_layout()
-plt.show() """
 
 merged_norm["delta_temp"] = (
     (merged_norm["d_ta_tigge"] - merged_norm["d_ta_methu"]) ** 2
     + (merged_norm["d_tx_tigge"] - merged_norm["d_tx_methu"]) ** 2
     + (merged_norm["d_tn_tigge"] - merged_norm["d_tn_methu"]) ** 2
 ) ** 0.5
+
+print(merged_norm.head(10))
 
 month = merged_norm["datum"].dt.month
 fliers = False

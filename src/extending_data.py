@@ -34,9 +34,6 @@ def find_file(folder, name):
 
     raise FileNotFoundError( f"Nincs olyan fájl, ami illeszkedik: {name} a {folder} mappában")
 
-
-#print(find_file(Path(f"{BASE}/rs"),["Pecs"]))
-
 def read_variable(path, name):
 
     df = pd.read_csv(path, sep = ";", skipinitialspace=True)
@@ -45,8 +42,6 @@ def read_variable(path, name):
         "datum": pd.to_datetime(df["Time"].astype(str), format="%Y%m%d"),
         name: pd.to_numeric(df.iloc[:, 1], errors="coerce"),
     })
-
-#print(read_variable(Path(f"{BASE}/rs/r_o_Budapest_19012025.csv"),"Budapest"))
 
 def read_methu_txt(path):
     df = pd.read_csv(path, sep=";", skiprows=1, header=None, usecols=range(5), names=["datum"] + COLS)
@@ -84,7 +79,6 @@ for city in CITIES:
     full = pd.date_range(combined["datum"].min(), combined["datum"].max())
 
     gaps = len(full.difference(combined["datum"]))
-    #print(f"  {last_day.date()} után +{len(extra)} nap, duplikált: {dup}, hiányzó nap: {gaps}, " f"üres érték a hozzáfűzött részben: {int(extra[COLS].isna().sum().sum())}")
 
     out = combined.copy()
     out["datum"] = out["datum"].dt.strftime("%Y-%m-%d")

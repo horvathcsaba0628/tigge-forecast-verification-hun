@@ -12,7 +12,3 @@ venv/
 
 download_log.json
 *.log
-
-.ipynb_checkpoints/
-
-.vscode/
